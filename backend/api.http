@@ -1,0 +1,56 @@
+@api = http://127.0.0.1:3000
+@ana = ana@example.test
+@beto = beto@example.test
+@password = Prueba123456
+@verificationCode = 000000
+@token = pega-aqui-el-accessToken
+
+### Registro
+POST {{api}}/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Ana",
+  "email": "{{ana}}",
+  "password": "{{password}}"
+}
+
+### Verificar correo: reemplaza 000000 por el código visible en Envidor
+POST {{api}}/api/auth/verify-email
+Content-Type: application/json
+
+{
+  "email": "{{ana}}",
+  "code": "{{verificationCode}}"
+}
+
+### Login: copia accessToken en @token
+POST {{api}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{ana}}",
+  "password": "{{password}}"
+}
+
+### Buscar usuarios verificados
+GET {{api}}/api/chat/users
+Authorization: Bearer {{token}}
+
+### Enviar mensaje
+POST {{api}}/api/chat/messages
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "to": "{{beto}}",
+  "body": "Hola, ¿ya funciona el chat?"
+}
+
+### Historial con un usuario
+GET {{api}}/api/chat/messages?with={{beto}}&limit=50
+Authorization: Bearer {{token}}
+
+### Usuario actual
+GET {{api}}/api/auth/me
+Authorization: Bearer {{token}}
